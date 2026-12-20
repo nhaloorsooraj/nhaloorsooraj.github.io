@@ -9,6 +9,7 @@ place: Kerala, India
 linkedin: https://in.linkedin.com/in/soorajnhaloor
 github: https://github.com/nhaloorsooraj
 youtube: https://www.youtube.com/@nhaloorsooraj
+orcid: https://orcid.org/0009-0004-0858-6760
 ---
 Welcome to my academic profile. I am Sooraj Nhaloor, a doctoral student specializing in design and simulation of III-Nitride micro-LEDs.
 
