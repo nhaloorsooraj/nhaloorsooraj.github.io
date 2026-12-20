@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/images/prof_pic.jpg' | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Sooraj Nhaloor","url":"{{ site.url }}/"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfilePage",
+   "mainEntity":{"@type":"Person","name":"Sooraj Nhaloor",
+     "jobTitle":"PhD Researcher","description":"Simulation of III-Nitride (GaN) micro-LEDs",
+     "image":"{{ '/assets/images/prof_pic.jpg' | absolute_url }}","url":"{{ site.url }}/",
+     "sameAs":["https://github.com/nhaloorsooraj","https://in.linkedin.com/in/soorajnhaloor","https://www.youtube.com/@nhaloorsooraj"]}}
+  </script>
+  {% endif %}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
   <script>
     // Use the saved theme, or the device setting on a first visit
