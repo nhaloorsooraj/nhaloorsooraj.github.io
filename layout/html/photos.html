@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{{ content }}
+{% assign photos = site.static_files | where_exp: "f", "f.path contains '/assets/photos/'" | sort: "name" %}
+<div class="photos">
+  {% for photo in photos %}
+  {% assign caption = photo.basename | replace: "-", " " | replace: "_", " " | capitalize %}
+  <a href="{{ photo.path }}"><img src="{{ photo.path }}" alt="{{ caption }}" loading="lazy">{{ caption }}</a>
+  {% endfor %}
+</div>

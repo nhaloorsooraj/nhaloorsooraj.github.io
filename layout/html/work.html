@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<h1>Work</h1>
+<p class="tabs">
+  <a href="/work/"{% if page.url == "/work/" %} class="active"{% endif %}>Publications</a>
+  <a href="/work/projects/"{% if page.url == "/work/projects/" %} class="active"{% endif %}>Projects</a>
+</p>
+
+{{ content }}
+{% if page.projects %}
+<div class="two">
+  {% for project in page.projects %}
+  <article class="card project">
+    <h3>{{ project.title }}</h3>
+    <p>{{ project.text }}</p>
+    <p class="muted">{{ project.made }}</p>
+    <p class="links"><a href="{{ project.code }}">Code</a>{% if project.live %}<a href="{{ project.live }}">Open it</a>{% endif %}</p>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% for paper in page.papers %}
+<article class="paper">
+  <span class="muted">{{ paper.year }}</span>
+  <div>
+    <h3>{% if paper.url != "" %}<a href="{{ paper.url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
+    <p>{{ paper.authors | replace: "Sooraj Nhaloor", "<strong>Sooraj Nhaloor</strong>" | replace: "N. Sooraj", "<strong>N. Sooraj</strong>" }}</p>
+    <p class="muted">{{ paper.venue }}</p>
+  </div>
+</article>
+{% endfor %}

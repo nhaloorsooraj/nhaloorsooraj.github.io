@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{{ content }}
+{% assign groups = page.videos | group_by: "group" %}
+<p class="jump">
+  {% for group in groups %}<a href="#{{ group.name | slugify }}">{{ group.name }}</a>{% endfor %}
+</p>
+
+{% for group in groups %}
+<section id="{{ group.name | slugify }}">
+  <h2>{{ group.name }}</h2>
+  <div class="{{ group.name | slugify }}">
+    {% for video in group.items %}
+    <a class="card" href="{{ video.url }}">
+      <img src="/assets/images/{{ video.img }}" alt="" loading="lazy">
+      <h3>{{ video.title }}</h3>
+      <p class="muted">{{ video.text }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

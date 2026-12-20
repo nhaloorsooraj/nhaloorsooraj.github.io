@@ -1,0 +1,22 @@
+title: Sooraj Nhaloor
+description: PhD student , work on imulation of III-Nitride micro-LEDs
+url: https://nhaloorsooraj.github.io
+repository: nhaloorsooraj/nhaloorsooraj.github.io
+baseurl: ""
+theme: null
+google_analytics: G-B8C7550VXN
+plugins: [jekyll-sitemap]
+layouts_dir: layout/html
+exclude: [README.md, update_publications.py, Gemfile, Gemfile.lock, generated, layout/html]
+destination: generated/site
+
+menu:
+  - { name: About, url: / }
+  - { name: Blog, url: /blog/ }
+  - { name: Work, url: /work/ }
+  - { name: Explore, url: /explore/ }
+  - { name: CV, url: /cv/ }
+
+defaults:
+  - { scope: { path: "" }, values: { layout: default } }
+  - { scope: { path: assets/blog }, values: { layout: post, permalink: "/blog/:basename/" } }

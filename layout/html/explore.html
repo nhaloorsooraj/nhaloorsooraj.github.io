@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{{ content }}
+{% assign photos = site.static_files | where_exp: "f", "f.path contains '/assets/photos/'" | sort: "name" %}
+<div class="two">
+  {% for card in page.cards %}
+  <a class="card" href="{{ card.url }}">
+    {% if card.img %}<img src="/assets/images/{{ card.img }}" alt="">
+    {% elsif photos.size > 0 %}<img src="{{ photos.first.path }}" alt="">
+    {% else %}<div class="no-img"></div>{% endif %}
+    <h3>{{ card.title }}</h3>
+    {% if card.text %}<p class="muted">{{ card.text }}</p>{% endif %}
+  </a>
+  {% endfor %}
+</div>
